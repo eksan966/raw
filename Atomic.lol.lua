@@ -1,18 +1,5 @@
---[[ ==========================================================================
-  Atomic.lol UI  —— 独立版（可链接加载）
-  ---------------------------------------------------------------------------
-  从主脚本里抽出的 ui/* 模块 + 其依赖，自带 mini require，不依赖主脚本其余部分。
-
-  用法：
-      local UI = loadstring(game:HttpGet("https://你的地址/AtomicUI.lua"))()
-      local win = UI.New({ title = "Atomic.lol" })
-
-  暴露的接口见文件末尾 return 的 table。
-========================================================================== ]]
-
 local _registry, _cache = {}, {}
 
--- 主脚本里的全局 config（UI 只用到 NAME / onPublish）
 local config = {
 	NAME = "Atomic.lol",
 	onPublish = function() end,
@@ -27,7 +14,7 @@ local function requireModule(name)
 	if not factory then
 		error("UI module not found: " .. tostring(name), 2)
 	end
-	local ok, result = pcall(factory)
+	local ok, result = pcall(factory, requireModule)
 	if not ok then
 		error("UI module failed: " .. tostring(name) .. " -> " .. tostring(result), 2)
 	end
@@ -35,7 +22,6 @@ local function requireModule(name)
 	return result
 end
 
--- ==== core/blind ====
 _registry["core/blind"] = (function()
 
 return function(p)
@@ -165,9 +151,8 @@ return function(p)
 				end
 				return p
 			end
-end)
+end)()
 
--- ==== core/exec ====
 _registry["core/exec"] = (function()
 return function()
 	local r800002 = 2013638824 - 2834037439
@@ -256,9 +241,8 @@ return function()
 	r55.has = r2_2
 	return r55
 end
-end)
+end)()
 
--- ==== core/http ====
 _registry["core/http"] = (function()
 return function()
 	local r3 = function()
@@ -337,9 +321,8 @@ return function()
 
 	return r2
 end
-end)
+end)()
 
--- ==== core/log ====
 _registry["core/log"] = (function()
 return function()
 	local r2 = {}
@@ -452,9 +435,8 @@ return function()
 
 	return r2
 end
-end)
+end)()
 
--- ==== core/service ====
 _registry["core/service"] = (function()
 return function()
 	local r2 = {}
@@ -497,9 +479,8 @@ return function()
 		end,
 	}
 end
-end)
+end)()
 
--- ==== game/guard ====
 _registry["game/guard"] = (function()
 
 local J = setstackhidden
@@ -779,9 +760,8 @@ return function(p)
 				end
 				return I
 			end
-end)
+end)()
 
--- ==== game/modules ====
 _registry["game/modules"] = (function()
 
 local J = getthreadidentity
@@ -963,9 +943,8 @@ return function(p)
 				end
 				return o
 			end
-end)
+end)()
 
--- ==== services/latency ====
 _registry["services/latency"] = (function()
 
 return function(p)
@@ -1102,9 +1081,8 @@ return function(p)
 				end
 				return O
 			end
-end)
+end)()
 
--- ==== services/mover ====
 _registry["services/mover"] = (function()
 return function(arg1)
 	local r1 = arg1("game/modules")
@@ -1196,9 +1174,8 @@ return function(arg1)
 		end,
 	}
 end
-end)
+end)()
 
--- ==== services/png ====
 _registry["services/png"] = (function()
 return function()
 	local r2 = {}
@@ -1328,9 +1305,8 @@ return function()
 
 	return r2
 end
-end)
+end)()
 
--- ==== ui/assets ====
 _registry["ui/assets"] = (function()
 return function()
 	local r6 = {}
@@ -1386,9 +1362,8 @@ return function()
 	r6.builtin = { cursor = { "rbxasset://SystemCursors/Arrow", "rbxasset://textures/ArrowCursor.png" } }
 	return r6
 end
-end)
+end)()
 
--- ==== ui/backdrop ====
 _registry["ui/backdrop"] = (function()
 
 return function(p)
@@ -1495,9 +1470,8 @@ return function(p)
 				end
 				return f
 			end
-end)
+end)()
 
--- ==== ui/backdrop_art ====
 _registry["ui/backdrop_art"] = (function()
 return function()
 	return {
@@ -1633,9 +1607,8 @@ return function()
 		alpha = "\0\255\0\255\0\255\0\255\0\255\0\255\0\255\0\255\0\255\0\25\1\1\4\1\6\1\4\1\0\255\0J\2\1\5\1\7\4\1\1\0\255\0G\1\1\4\1\7\6\4\1\0\255\0F\1\1\6\1\7\8\1\1\0\255\0D\1\1\6\1\7\7\5\1\4\1\1\1\0\255\0D\4\1\7\6\5\1\1\1\0\255\0F\1\1\7\6\4\1\0\255\0H\2\1\7\6\1\1\0\3\1\1\2\1\0\255\0C\2\1\7\6\2\1\0\1\1\1\3\1\7\2\0\255\0C\1\1\7\6\5\1\3\1\6\1\7\3\3\1\0\255\0C\6\1\7\12\1\1\0\255\0B\3\1\7\12\2\1\0\255\0005\2\1\5\1\1\1\0\n\1\1\7\n\4\1\1\1\0\255\0004\2\1\5\1\7\2\4\1\0\8\1\1\3\1\6\1\7\8\4\1\1\1\0\255\0004\2\1\5\1\7\5\1\1\0\5\1\1\0\1\2\1\7\n\3\1\0\255\0005\6\1\7\6\4\1\0\3\1\1\3\1\6\1\4\1\0\1\5\1\7\t\6\1\0\255\0005\3\1\7\7\1\1\0\1\3\1\6\1\7\3\1\2\7\n\3\1\0\255\0005\6\1\7\6\5\1\6\1\7\5\4\1\0\1\5\1\4\1\1\1\3\1\7\6\6\1\0\255\0005\3\1\7\r\6\1\0\4\1\1\7\7\3\1\0\255\0005\6\1\7\11\4\1\1\1\0\5\4\1\7\6\6\1\0\255\0005\5\1\7\t\4\1\1\1\0\7\1\1\7\7\3\1\0\255\0002\3\1\6\1\7\8\6\1\1\1\0\n\4\1\7\6\6\1\0\255\0/\1\1\2\1\0\1\4\1\7\t\6\1\1\1\0\n\1\1\7\7\3\1\0\255\0-\3\1\6\2\0\2\6\1\7\t\4\1\0\11\4\1\7\6\6\1\0\255\0+\3\1\6\1\7\2\6\1\1\1\0\1\3\1\7\2\5\1\7\7\1\1\0\n\1\1\7\7\3\1\0\255\0(\2\1\6\1\7\5\1\1\0\1\1\1\4\1\1\1\0\1\6\1\7\6\4\1\0\11\4\1\7\6\6\1\0\255\0(\2\1\7\6\2\1\0\5\3\1\7\7\1\1\0\n\1\1\7\7\3\1\0\255\0'\1\1\7\6\3\1\0\6\6\1\7\6\4\1\0\11\4\1\7\7\1\1\0\255\0'\6\1\7\5\4\1\0\6\3\1\7\7\1\1\0\n\1\1\7\6\5\1\1\1\0\255\0\30\3\1\6\1\1\1\0\6\4\1\7\5\5\1\0\7\6\1\7\6\4\1\0\5\3\1\4\1\0\4\4\1\7\3\5\1\2\1\0\255\0\30\3\1\6\1\7\2\6\1\1\1\0\5\3\1\7\5\6\1\0\7\3\1\7\7\2\1\0\3\3\1\7\2\1\1\0\3\1\1\7\1\5\1\2\1\0\255\0\30\2\1\6\1\7\5\6\1\1\1\0\4\1\1\7\6\1\1\0\7\6\1\7\7\3\2\5\1\7\3\4\1\0\4\1\1\0\255\0 \4\1\7\7\6\1\0\5\6\1\7\5\2\1\0\7\3\1\7\14\1\1\0\255\0$\3\1\7\8\5\1\0\4\5\1\7\5\3\1\0\8\6\1\7\12\6\1\1\1\0\255\0$\2\1\7\t\5\1\0\3\3\1\7\5\4\1\0\8\2\1\7\11\4\1\0\255\0\30\3\2\0\6\1\1\7\n\5\1\0\2\2\1\7\5\5\1\0\t\4\1\7\8\6\1\2\1\0\255\0\29\3\1\6\1\7\2\2\1\0\6\6\1\7\n\4\1\0\1\1\1\7\5\6\1\0\n\4\1\7\5\5\1\2\1\0\255\0\28\1\1\3\1\6\1\7\5\1\1\0\5\5\1\7\3\6\1\2\1\7\6\4\1\0\1\5\1\7\5\1\1\0\n\1\1\2\1\3\1\2\1\1\1\0\255\0\30\5\1\7\7\6\1\1\1\0\4\4\1\7\4\1\1\2\1\7\6\3\2\7\5\2\1\0\255\0\24\3\2\0\19\1\1\6\1\7\7\5\1\0\4\3\1\7\4\2\1\0\1\3\1\7\6\5\1\7\5\3\1\0\255\0\22\3\1\6\1\7\2\1\1\0\19\1\1\7\8\4\1\0\3\2\1\7\4\3\1\0\2\3\1\7\11\4\1\0\255\0\20\3\1\6\1\7\4\4\1\0\20\2\1\7\8\3\1\0\2\1\1\7\4\5\1\0\3\4\1\7\n\5\1\0\255\0\19\2\1\7\7\1\1\0\20\2\1\7\8\3\1\0\2\6\1\7\3\6\1\0\4\4\1\7\t\6\1\0\255\0\20\6\1\7\6\4\1\0\21\2\1\7\8\2\1\0\1\5\1\7\4\1\1\0\4\4\1\7\t\1\1\0\255\0\19\3\1\7\7\1\1\0\21\2\1\7\8\1\1\4\1\7\4\1\1\0\5\4\1\7\6\5\1\2\1\0\255\0\21\6\1\7\6\4\1\0\22\3\1\7\7\5\1\3\1\7\4\2\1\0\6\5\1\7\3\5\1\2\1\0\255\0\23\3\1\7\7\1\1\0\22\3\1\7\12\4\1\0\7\5\1\6\1\2\1\0\255\0\26\6\1\7\6\4\1\0\23\3\1\7\11\5\1\0\255\0$\3\1\7\7\1\1\0\23\3\1\7\n\6\1\0\255\0%\6\1\7\6\4\1\0\24\4\1\7\n\1\1\0\255\0$\3\1\7\7\1\1\0\24\4\1\7\t\2\1\0\255\0%\6\1\7\6\4\1\0\25\4\1\7\6\5\1\2\1\0\255\0&\3\1\7\7\1\1\0\r\2\1\1\1\0\n\4\1\7\3\5\1\2\1\0\255\0)\6\1\7\6\4\1\0\11\2\1\5\1\7\1\5\1\0\11\5\1\6\1\2\1\0\255\0\28\1\1\3\1\5\1\6\1\7\1\6\2\3\1\0\7\3\1\7\7\1\1\0\8\2\1\5\1\7\4\1\1\0\255\0'\2\1\5\1\7\8\5\1\0\7\6\1\7\6\4\1\0\7\5\1\7\6\5\1\0\255\0%\2\1\5\1\7\11\5\1\0\6\3\1\7\7\1\1\0\6\4\1\7\7\1\1\0\255\0\"\1\1\4\1\7\14\3\1\0\6\6\1\7\6\4\1\0\6\1\1\7\7\5\1\0\255\0!\2\1\6\1\7\15\6\1\0\6\3\1\7\7\1\1\0\6\4\1\7\7\1\1\0\255\0\31\4\1\7\7\6\1\5\1\4\1\5\1\7\7\3\1\0\6\6\1\7\6\4\1\0\6\1\1\7\5\6\1\2\1\0\255\0\31\5\1\7\6\6\1\3\1\1\1\0\3\4\1\7\6\6\1\0\6\3\1\7\7\1\1\0\6\4\1\7\2\6\1\2\1\0\255\0!\6\1\7\5\3\1\0\6\4\1\7\7\3\1\0\6\6\1\7\6\4\1\0\6\1\1\5\1\2\1\0\255\0#\2\1\7\3\6\1\1\1\0\5\2\1\6\1\7\8\6\1\0\6\3\1\7\7\1\1\0\255\0#\1\1\2\1\3\2\0\5\5\1\7\1\6\1\1\1\0\4\1\1\5\1\7\11\3\1\0\6\6\1\7\6\4\1\0\255\0 \1\1\4\1\6\1\7\4\2\1\0\4\2\1\6\1\1\1\0\4\3\1\6\1\7\12\6\1\0\6\3\1\7\7\1\1\0\255\0\29\1\1\5\1\7\7\6\1\0\n\4\1\7\6\4\1\1\1\7\7\3\1\0\6\6\1\7\4\6\1\2\1\0\255\0\29\4\1\7\n\2\1\0\8\5\1\7\5\6\1\2\1\0\2\4\1\7\6\6\1\0\6\3\1\7\2\6\1\2\1\0\255\0\29\1\1\5\1\7\11\6\1\0\7\4\1\7\5\5\1\0\4\1\1\7\7\3\1\0\6\5\1\2\1\0\255\0\31\6\1\7\8\6\1\5\3\6\1\1\1\0\5\2\1\7\5\5\1\0\6\3\1\7\6\6\1\0\255\0&\5\1\7\6\6\1\3\1\1\1\0\11\5\1\7\5\2\1\0\6\4\1\7\7\3\1\0\255\0$\3\1\7\6\5\1\0\r\1\1\7\6\2\1\0\5\3\1\7\8\5\1\0\255\0$\6\1\7\5\5\1\0\14\1\1\7\6\5\1\0\4\3\1\7\7\6\1\2\1\0\255\0\30\2\1\1\1\0\4\2\1\7\6\2\1\0\14\1\1\7\7\5\1\3\2\6\1\7\3\4\1\3\1\7\1\6\1\2\1\0\255\0\30\3\1\6\1\7\1\1\1\0\4\4\1\7\6\1\1\0\15\5\1\7\r\1\2\2\1\0\255\0\30\3\1\6\1\7\3\2\1\0\4\5\1\7\5\6\1\0\16\2\1\7\12\3\1\0\255\0\31\1\1\6\1\7\5\2\1\0\4\5\1\7\6\1\1\0\12\2\1\0\3\5\1\7\n\4\1\0\255\0 \1\1\7\6\3\1\0\4\5\1\7\6\3\1\0\11\3\1\7\1\2\1\0\2\1\1\6\1\7\8\3\1\0\255\0\"\6\1\7\5\3\1\0\4\3\1\7\6\5\1\0\11\6\1\7\1\5\1\0\4\4\1\6\1\7\4\5\1\1\1\0\255\0#\5\1\7\5\4\1\0\4\2\1\7\7\2\1\0\t\5\1\7\3\2\1\0\5\2\3\1\1\0\255\0%\4\1\7\5\4\1\0\5\6\1\7\6\6\1\1\1\0\6\1\1\5\1\7\4\5\1\0\255\0#\2\1\6\2\1\1\0\7\3\1\7\5\5\1\0\5\3\1\7\7\6\1\2\1\0\3\1\1\3\1\6\1\7\6\1\1\0\255\0 \2\1\6\1\7\3\6\1\1\1\0\6\3\1\7\5\5\1\0\6\6\1\7\8\6\1\5\2\7\8\3\1\0\255\0\31\3\1\6\1\7\6\6\1\1\1\0\5\2\1\7\5\6\1\0\6\2\1\7\18\3\1\0\255\0\12\1\1\0\19\4\1\7\t\2\1\0\4\1\1\7\5\6\1\0\7\4\1\7\15\6\1\2\1\0\255\0\11\2\1\6\2\0\20\3\1\7\t\2\1\0\4\7\5\6\1\0\8\4\1\7\r\5\1\1\1\0\255\0\n\2\1\5\1\7\3\3\1\0\20\2\1\7\t\2\1\0\3\6\1\7\5\1\1\0\8\2\1\6\1\7\t\5\1\2\1\0\255\0\n\1\1\5\1\7\5\6\1\0\8\1\1\4\1\5\1\6\2\4\1\1\1\0\6\2\1\6\1\7\8\3\1\0\2\5\1\7\5\1\1\0\n\3\1\5\1\6\4\4\1\3\1\1\1\0\255\0\12\1\1\7\7\3\1\0\5\1\1\4\1\7\7\3\1\0\6\1\1\6\1\7\8\3\1\0\1\5\1\7\5\2\1\0\255\0 \4\1\7\6\6\1\0\4\1\1\6\1\7\t\3\1\0\6\1\1\6\1\7\8\3\2\7\5\2\1\0\255\0 \1\1\7\7\3\1\0\2\1\1\6\1\7\11\2\1\0\7\5\1\7\8\6\1\7\5\3\1\0\255\0!\4\1\7\6\6\1\0\2\5\1\7\12\5\1\0\8\4\1\7\r\3\1\0\255\0!\1\1\7\7\2\2\7\14\2\1\0\8\4\1\7\12\4\1\0\255\0\"\4\1\7\6\6\2\7\5\6\2\7\7\6\1\0\t\3\1\7\11\4\1\0\255\0\21\1\1\4\2\0\n\1\1\7\11\4\1\1\1\0\2\5\1\7\7\2\1\0\t\3\1\7\n\5\1\0\255\0\19\1\1\4\1\6\1\7\2\1\1\0\n\4\1\7\t\2\1\0\5\6\1\7\6\6\1\0\n\2\1\7\t\5\1\0\255\0\17\1\1\4\1\7\5\4\1\0\6\1\1\0\3\1\1\7\8\2\1\0\6\2\1\7\7\2\1\0\n\1\1\6\1\7\7\6\1\0\255\0\17\3\1\7\7\1\1\0\3\2\1\6\1\7\1\1\1\0\3\4\1\7\6\6\1\0\8\5\1\7\6\6\1\0\11\1\1\6\1\7\6\6\1\0\255\0\18\6\1\7\6\4\1\0\1\2\1\5\1\7\3\4\1\0\3\1\1\7\7\3\1\0\7\2\1\7\7\2\1\0\11\1\1\6\1\7\6\1\1\0\255\0\17\3\1\7\7\6\1\7\6\1\1\0\3\4\1\7\6\6\1\0\8\5\1\7\6\6\1\0\12\4\1\7\6\1\1\0\255\0\18\6\1\7\r\3\1\0\3\1\1\7\7\3\1\0\7\2\1\7\7\2\1\0\11\4\1\7\6\1\1\0\255\0\18\3\1\7\11\5\1\2\1\0\5\4\1\7\6\6\1\0\8\5\1\7\6\6\1\0\11\3\1\7\6\2\1\0\255\0\18\2\1\7\t\5\1\2\1\0\7\1\1\7\7\3\1\0\7\2\1\7\7\2\1\0\n\3\1\7\6\2\1\0\255\0\16\1\1\6\1\7\t\2\1\0\n\4\1\7\6\6\1\0\8\5\1\7\6\6\1\0\n\2\1\7\6\3\1\0\255\0\16\1\1\7\n\4\1\0\n\1\1\7\7\3\1\0\7\2\1\7\5\6\1\3\1\0\n\2\1\7\5\4\1\1\1\0\255\0\17\4\1\7\n\1\1\0\n\4\1\7\6\6\1\0\8\5\1\7\2\6\1\3\1\0\12\1\1\7\3\4\1\1\1\0\255\0\19\1\1\7\2\5\1\6\1\7\6\4\1\0\n\1\1\7\7\3\1\0\7\2\1\6\1\3\1\0\14\1\1\7\1\4\1\1\1\0\255\0\11\1\1\2\3\1\1\0\6\3\1\2\1\0\1\3\1\7\7\1\1\0\n\4\1\7\6\6\1\0\25\1\1\0\255\0\n\1\1\4\1\6\1\7\5\6\1\3\1\0\8\6\1\7\6\4\1\0\n\1\1\7\7\3\1\0\255\0!\1\1\4\1\7\n\6\1\2\1\0\6\3\1\7\7\1\1\0\n\4\1\7\6\6\1\0\255\0 \3\1\7\14\3\1\0\6\6\1\7\6\4\1\0\n\1\1\7\6\6\1\1\1\0\255\0\30\4\1\7\16\2\1\0\5\3\1\7\7\1\1\0\4\1\1\5\1\1\1\0\3\4\1\7\3\6\1\3\1\0\255\0\31\4\1\7\17\6\1\1\1\0\5\6\1\7\6\5\1\0\3\1\1\6\1\7\1\4\1\0\3\1\1\7\1\6\1\3\1\0\255\0 \2\1\7\6\5\1\2\1\1\2\3\1\7\8\4\1\0\5\3\1\7\7\5\1\3\1\4\1\7\4\1\1\0\3\2\1\0\255\0\"\6\1\7\5\4\1\0\5\1\1\7\8\1\1\0\5\6\1\7\r\4\1\0\255\0%\3\1\7\5\6\1\0\7\2\1\7\7\4\1\0\5\3\1\7\r\3\1\0\255\0\30\2\1\5\1\2\1\0\4\5\1\7\5\4\1\0\8\5\1\7\6\6\1\0\6\6\1\7\n\6\1\2\1\0\255\0\30\4\1\7\2\5\1\0\4\6\1\7\5\4\1\0\8\1\1\7\7\1\1\0\5\1\1\6\1\7\7\6\1\3\1\0\255\0\31\5\1\7\4\2\1\0\3\6\1\7\5\5\1\0\t\5\1\7\6\2\1\0\6\1\1\5\1\7\4\6\1\3\1\1\1\0\255\0\28\1\1\0\2\4\1\7\5\5\1\0\3\6\1\7\5\6\1\0\t\2\1\7\6\3\1\0\8\1\1\2\2\1\1\0\255\0\29\2\1\5\1\6\1\0\1\2\1\7\7\2\1\0\2\5\1\7\6\3\1\0\8\1\1\7\6\2\1\0\255\0'\2\1\5\1\7\3\2\1\5\1\7\7\5\1\0\2\4\1\7\6\6\1\0\8\1\1\7\6\2\1\0\255\0%\1\1\5\1\7\5\6\1\7\6\5\1\3\1\1\1\0\2\2\1\7\7\3\1\0\7\2\1\7\5\6\1\0\255\0&\2\1\7\11\5\1\2\1\0\6\6\1\7\7\1\1\0\6\5\1\7\5\4\1\0\255\0'\4\1\7\t\3\1\0\8\3\1\7\7\6\1\2\1\0\3\1\1\5\1\7\6\1\1\0\255\0 \2\1\0\6\1\1\7\7\6\1\2\1\0\n\6\1\7\8\5\1\4\1\5\1\7\7\3\1\0\255\0\31\2\1\5\1\7\1\3\1\0\6\5\1\7\6\6\1\0\11\2\1\7\17\4\1\0\255\0\30\2\1\5\1\7\3\6\1\0\6\1\1\7\7\2\1\0\11\3\1\7\15\3\1\0\255\0\30\5\1\7\6\3\1\0\6\5\1\7\6\6\1\0\12\3\1\7\12\5\1\1\1\0\255\0\31\5\1\7\6\6\1\0\6\1\1\7\7\2\1\0\12\1\1\5\1\7\8\5\1\2\1\0\255\0!\1\1\7\7\3\1\0\6\5\1\7\6\6\1\0\14\1\1\3\1\5\3\4\1\3\1\1\1\0\255\0$\4\1\7\6\6\1\0\6\1\1\7\7\2\1\0\255\0/\2\1\5\1\4\1\0\7\1\1\7\7\3\1\0\6\5\1\7\6\6\1\0\255\0-\2\1\5\1\7\3\1\1\0\7\4\1\7\6\6\1\0\6\1\1\7\7\2\1\0\255\0*\2\1\5\1\7\5\4\1\0\7\1\1\7\7\3\1\0\6\5\1\7\6\6\1\0\255\0*\4\1\7\7\1\1\0\7\4\1\7\6\6\1\0\6\1\1\7\7\2\1\0\255\0)\1\1\7\7\4\1\0\7\1\1\7\7\3\1\0\6\5\1\7\6\5\1\0\255\0*\4\1\7\7\1\1\0\7\4\1\7\6\6\1\0\6\1\1\7\7\3\1\0\255\0)\1\1\7\7\4\1\0\7\1\1\7\7\3\1\0\6\5\1\7\5\6\1\3\1\0\255\0\29\2\1\3\1\4\3\2\1\0\7\4\1\7\7\1\1\0\7\4\1\7\6\6\1\0\6\1\1\7\3\6\1\3\1\0\255\0\28\1\1\4\1\6\1\7\6\6\1\2\1\0\5\1\1\7\7\4\1\0\7\1\1\7\7\3\1\0\6\5\1\7\1\3\1\0\255\0\29\4\1\7\11\4\1\0\5\4\1\7\7\1\1\0\7\4\1\7\6\6\1\0\6\1\2\0\255\0\28\1\1\6\1\7\r\3\1\0\4\1\1\7\7\4\1\0\6\1\1\6\1\7\7\3\1\0\255\0\18\1\1\4\1\6\1\0\r\2\1\6\1\7\15\2\1\0\4\4\1\7\7\1\1\0\4\1\1\6\1\7\8\6\1\0\255\0\16\1\1\4\1\7\3\3\1\0\11\1\1\6\1\7\5\5\1\3\1\2\1\4\1\7\7\6\1\0\4\1\1\7\7\6\1\1\1\0\2\2\1\6\1\7\8\6\1\3\1\0\255\0\15\4\1\7\5\6\1\0\11\5\1\7\4\6\1\2\1\0\4\3\1\7\7\3\1\0\4\4\1\7\8\5\1\6\1\7\5\5\1\7\2\6\1\3\1\1\1\0\255\0\16\6\1\7\6\3\1\0\t\2\1\7\5\2\1\0\6\4\1\7\6\6\1\1\1\0\3\1\1\7\14\4\1\1\1\6\1\3\1\1\1\0\255\0\18\3\1\7\6\6\1\0\t\5\1\7\4\4\1\0\5\1\1\4\1\6\1\7\6\6\1\1\1\0\4\4\1\7\12\6\1\1\1\0\255\0\23\6\1\7\6\3\1\0\7\1\1\7\5\3\1\0\3\1\1\4\1\7\7\6\1\3\1\0\7\6\1\7\11\2\1\0\255\0\24\3\1\7\6\6\1\0\7\2\1\7\5\4\1\0\1\1\1\4\1\7\7\6\1\3\1\0\t\2\1\7\n\3\1\0\255\0\r\1\1\3\1\2\1\0\n\6\1\7\6\3\1\0\6\2\1\7\5\6\1\4\1\7\7\6\1\3\1\0\5\3\2\0\5\2\1\6\1\7\6\6\1\2\1\0\255\0\12\1\1\4\1\7\3\4\1\1\1\0\8\3\1\7\6\6\1\0\6\2\1\7\12\6\1\3\1\0\6\1\1\7\1\6\1\0\6\1\1\4\1\5\1\6\2\4\1\2\1\0\255\0\12\1\1\4\1\7\6\6\1\3\1\0\8\6\1\7\6\3\1\0\5\1\1\7\n\6\1\3\1\0\8\6\1\7\2\3\1\0\255\0\22\1\1\4\1\7\n\5\1\2\1\0\6\3\1\7\6\6\1\0\6\6\1\7\7\6\1\3\1\0\t\5\1\7\3\6\1\0\255\0\22\5\1\7\r\4\1\1\1\0\5\6\1\7\6\3\1\0\5\4\1\7\6\6\1\0\t\1\1\6\1\7\5\3\1\0\255\0\21\1\1\7\14\6\1\3\1\0\4\3\1\7\6\6\1\0\5\2\1\7\7\4\1\0\6\1\1\3\1\7\6\6\1\1\1\0\255\0\22\5\1\7\15\5\1\2\1\0\3\6\1\7\6\3\1\0\5\5\1\7\7\5\1\2\1\1\2\2\1\4\1\6\1\7\6\6\1\1\1\0\255\0\23\1\1\7\17\4\1\1\1\0\1\3\1\7\6\6\1\0\5\1\1\7\19\6\1\1\1\0\255\0\25\5\1\7\17\6\1\3\1\0\1\6\1\7\6\3\1\0\5\3\1\7\17\4\1\0\255\0\27\1\1\7\7\4\1\6\1\7\n\5\1\4\1\7\6\6\1\0\6\4\1\7\14\6\1\2\1\0\255\0\29\5\1\7\6\4\1\1\1\5\1\7\18\3\1\0\6\3\1\7\11\6\1\2\1\0\255\0\31\1\1\7\7\1\1\0\1\2\1\6\1\7\16\6\1\0\7\1\1\4\1\6\1\7\5\6\1\4\1\2\1\0\255\0\"\5\1\7\6\4\1\0\3\4\1\7\16\3\1\0\t\1\1\2\3\1\1\0\255\0%\1\1\7\7\1\1\0\3\1\1\5\1\7\14\6\1\0\255\0004\5\1\7\6\4\1\0\5\3\1\6\1\7\r\3\1\0\255\0003\1\1\7\7\1\1\0\5\1\1\4\1\7\12\6\1\0\255\0004\5\1\7\6\4\1\0\7\2\1\6\1\7\11\3\1\0\255\0003\1\1\7\7\1\1\0\8\3\1\7\n\6\1\0\255\0004\5\1\7\6\4\1\0\t\1\1\5\1\7\7\4\1\1\1\0\255\0004\1\1\7\7\1\1\0\n\3\1\6\1\7\3\4\1\1\1\0\255\0007\5\1\7\6\4\1\0\11\1\1\4\2\1\1\0\255\0009\2\1\7\7\1\1\0\255\0H\5\1\7\6\4\1\0\255\0H\2\1\7\7\1\1\0\255\0H\5\1\7\6\4\1\0\255\0H\2\1\7\7\1\1\0\255\0H\5\1\7\5\4\1\1\1\0\255\0H\2\1\7\3\4\1\1\1\0\255\0K\5\1\4\1\1\1\0\255\0\255\0\255\0\255\0\255\0\255\0\255\0\255\0\255\0\255\0\255\0\255\0\255\0\255\0\255\0\255\0\255\0\255\0\255\0\156",
 	}
 end
-end)
+end)()
 
--- ==== ui/checker ====
 _registry["ui/checker"] = (function()
 
 return function(p)
@@ -1671,9 +1644,8 @@ return function(p)
 				end
 				return O
 			end
-end)
+end)()
 
--- ==== ui/chrome/account ====
 _registry["ui/chrome/account"] = (function()
 
 local Runtime = { [14] = table.pack }
@@ -1920,9 +1892,8 @@ return function(J)
 				end
 				return b
 			end
-end)
+end)()
 
--- ==== ui/chrome/aurora ====
 _registry["ui/chrome/aurora"] = (function()
 
 return function(p)
@@ -1999,9 +1970,8 @@ return function(p)
 				end
 				return f
 			end
-end)
+end)()
 
--- ==== ui/chrome/beam ====
 _registry["ui/chrome/beam"] = (function()
 
 return function(p)
@@ -2097,9 +2067,8 @@ return function(p)
 				end
 				return F
 			end
-end)
+end)()
 
--- ==== ui/chrome/bubbles ====
 _registry["ui/chrome/bubbles"] = (function()
 
 return function(p)
@@ -2271,9 +2240,8 @@ return function(p)
 				end
 				return f
 			end
-end)
+end)()
 
--- ==== ui/chrome/cursor ====
 _registry["ui/chrome/cursor"] = (function()
 
 return function(p)
@@ -2457,9 +2425,8 @@ return function(p)
 				end
 				return o
 			end
-end)
+end)()
 
--- ==== ui/chrome/cursor_art ====
 _registry["ui/chrome/cursor_art"] = (function()
 return function()
 	return {
@@ -2469,9 +2436,8 @@ return function()
 		fill = "\0f\2\1\4\1\0\22\n\1\178\1\t\1\0\21\n\1\255\1\192\1\15\1\0\20\n\1\255\2\211\1\26\1\0\19\n\1\255\3\222\1$\1\0\18\n\1\255\4\231\1/\1\0\17\n\1\255\5\239\1<\1\0\16\n\1\255\6\245\1J\1\0\15\n\1\255\7\251\1a\1\0\14\n\1\255\8\254\1s\1\0\r\n\1\255\n\136\1\0\12\n\1\255\4\253\1\240\1\233\1\188\1\165\1\144\1{\1\28\1\0\11\n\1\255\2\250\1\184\1\255\3G\1\0\15\n\1\253\1\170\1%\1\0\1\183\1\255\2\178\1\0\15\4\1*\1\0\0034\1\254\1\255\1\251\1\4\1\0\20\150\1\255\1\186\1\0\22\24\1\1\1\0Q",
 	}
 end
-end)
+end)()
 
--- ==== ui/chrome/edge ====
 _registry["ui/chrome/edge"] = (function()
 
 return function(p)
@@ -2548,9 +2514,8 @@ return function(p)
 				end
 				return F
 			end
-end)
+end)()
 
--- ==== ui/chrome/footer ====
 _registry["ui/chrome/footer"] = (function()
 
 return function(p)
@@ -2607,9 +2572,8 @@ return function(p)
 				}
 				return p
 			end
-end)
+end)()
 
--- ==== ui/chrome/keybinds ====
 _registry["ui/chrome/keybinds"] = (function()
 
 return function(p)
@@ -2958,9 +2922,8 @@ return function(p)
 				end
 				return P
 			end
-end)
+end)()
 
--- ==== ui/chrome/linkdot ====
 _registry["ui/chrome/linkdot"] = (function()
 return function(requireModule)
 	local create = requireModule("ui/create")
@@ -3038,9 +3001,8 @@ return function(requireModule)
 
 	return linkdot
 end
-end)
+end)()
 
--- ==== ui/chrome/rainbow ====
 _registry["ui/chrome/rainbow"] = (function()
 
 return function(p)
@@ -3153,9 +3115,8 @@ return function(p)
 				end
 				return F
 			end
-end)
+end)()
 
--- ==== ui/chrome/reveal ====
 _registry["ui/chrome/reveal"] = (function()
 
 return function(p)
@@ -3250,9 +3211,8 @@ return function(p)
 				end
 				return u
 			end
-end)
+end)()
 
--- ==== ui/chrome/search ====
 _registry["ui/chrome/search"] = (function()
 
 return function(p)
@@ -3410,9 +3370,8 @@ return function(p)
 				}
 				return p
 			end
-end)
+end)()
 
--- ==== ui/chrome/subtabs ====
 _registry["ui/chrome/subtabs"] = (function()
 
 return function(p)
@@ -3669,9 +3628,8 @@ return function(p)
 				end
 				return p
 			end
-end)
+end)()
 
--- ==== ui/chrome/switch ====
 _registry["ui/chrome/switch"] = (function()
 
 return function(p)
@@ -3762,9 +3720,8 @@ return function(p)
 				end
 				return p
 			end
-end)
+end)()
 
--- ==== ui/chrome/tilt ====
 _registry["ui/chrome/tilt"] = (function()
 
 return function(p)
@@ -3813,9 +3770,8 @@ return function(p)
 				end
 				return p
 			end
-end)
+end)()
 
--- ==== ui/chrome/watermark ====
 _registry["ui/chrome/watermark"] = (function()
 
 local J = identifyexecutor
@@ -4319,9 +4275,8 @@ return function(p)
 				end
 				return h
 			end
-end)
+end)()
 
--- ==== ui/chrome/wordmark ====
 _registry["ui/chrome/wordmark"] = (function()
 
 return function(p)
@@ -4500,9 +4455,8 @@ return function(p)
 				end
 				return f
 			end
-end)
+end)()
 
--- ==== ui/colorpicker ====
 _registry["ui/colorpicker"] = (function()
 
 local Runtime = { [14] = table.pack }
@@ -5620,9 +5574,8 @@ return function(J)
 				end
 				return I
 			end
-end)
+end)()
 
--- ==== ui/components/base ====
 _registry["ui/components/base"] = (function()
 
 return function(p)
@@ -5900,9 +5853,8 @@ return function(p)
 				}
 				return p
 			end
-end)
+end)()
 
--- ==== ui/components/box ====
 _registry["ui/components/box"] = (function()
 
 return function(p)
@@ -6084,9 +6036,8 @@ return function(p)
 				end
 				return b
 			end
-end)
+end)()
 
--- ==== ui/components/button ====
 _registry["ui/components/button"] = (function()
 
 return function(p)
@@ -6316,9 +6267,8 @@ return function(p)
 				end
 				return p
 			end
-end)
+end)()
 
--- ==== ui/components/color ====
 _registry["ui/components/color"] = (function()
 
 return function(p)
@@ -6805,9 +6755,8 @@ return function(p)
 				end
 				return I
 			end
-end)
+end)()
 
--- ==== ui/components/divider ====
 _registry["ui/components/divider"] = (function()
 
 return function(p)
@@ -6902,9 +6851,8 @@ return function(p)
 				end
 				return o
 			end
-end)
+end)()
 
--- ==== ui/components/label ====
 _registry["ui/components/label"] = (function()
 
 return function(p)
@@ -6976,9 +6924,8 @@ return function(p)
 				end
 				return p
 			end
-end)
+end)()
 
--- ==== ui/components/list ====
 _registry["ui/components/list"] = (function()
 
 return function(p)
@@ -7996,9 +7943,8 @@ return function(p)
 				end
 				return h
 			end
-end)
+end)()
 
--- ==== ui/components/order ====
 _registry["ui/components/order"] = (function()
 
 return function(p)
@@ -8582,9 +8528,8 @@ return function(p)
 				end
 				return h
 			end
-end)
+end)()
 
--- ==== ui/components/slider ====
 _registry["ui/components/slider"] = (function()
 
 local Runtime = { [14] = table.pack }
@@ -9228,9 +9173,8 @@ return function(J)
 				end
 				return J
 			end
-end)
+end)()
 
--- ==== ui/components/toggle ====
 _registry["ui/components/toggle"] = (function()
 
 return function(p)
@@ -9428,9 +9372,8 @@ return function(p)
 				b.Toggle = p
 				return b
 			end
-end)
+end)()
 
--- ==== ui/connect ====
 _registry["ui/connect"] = (function()
 
 local J = setstackhidden
@@ -9576,9 +9519,8 @@ return function(p)
 				end
 				return o
 			end
-end)
+end)()
 
--- ==== ui/create ====
 _registry["ui/create"] = (function()
 
 local J = Drawing
@@ -9675,9 +9617,8 @@ return function(p)
 				F.Z = u
 				return F
 			end
-end)
+end)()
 
--- ==== ui/customfont ====
 _registry["ui/customfont"] = (function()
 
 local J = isfile
@@ -10020,9 +9961,8 @@ return function(p)
 				end
 				return b
 			end
-end)
+end)()
 
--- ==== ui/fade ====
 _registry["ui/fade"] = (function()
 
 return function(p)
@@ -10104,9 +10044,8 @@ return function(p)
 				end
 				return p
 			end
-end)
+end)()
 
--- ==== ui/font ====
 _registry["ui/font"] = (function()
 
 return function(p)
@@ -10282,9 +10221,8 @@ return function(p)
 				end
 				return F
 			end
-end)
+end)()
 
--- ==== ui/font_art ====
 _registry["ui/font_art"] = (function()
 return function()
 	return {
@@ -10299,9 +10237,8 @@ return function()
 		},
 	}
 end
-end)
+end)()
 
--- ==== ui/font_tiny5_art ====
 _registry["ui/font_tiny5_art"] = (function()
 return function()
 	return {
@@ -10313,9 +10250,8 @@ return function()
 		},
 	}
 end
-end)
+end)()
 
--- ==== ui/icon ====
 _registry["ui/icon"] = (function()
 
 return function(p)
@@ -10396,9 +10332,8 @@ return function(p)
 				end
 				return F
 			end
-end)
+end)()
 
--- ==== ui/icon_art ====
 _registry["ui/icon_art"] = (function()
 return function()
 	local r3 = {}
@@ -11021,9 +10956,8 @@ return function()
 	r3.shadow = { pad = 28, slice = 38 }
 	return r3
 end
-end)
+end)()
 
--- ==== ui/inputguard ====
 _registry["ui/inputguard"] = (function()
 
 return function(p)
@@ -11068,9 +11002,8 @@ return function(p)
 				end
 				return p
 			end
-end)
+end)()
 
--- ==== ui/keybind ====
 _registry["ui/keybind"] = (function()
 
 return function(p)
@@ -11442,9 +11375,8 @@ return function(p)
 				end
 				return I
 			end
-end)
+end)()
 
--- ==== ui/library ====
 _registry["ui/library"] = (function()
 
 return function(p)
@@ -12791,9 +12723,8 @@ return function(p)
 				d.Z = W
 				return d
 			end
-end)
+end)()
 
--- ==== ui/metrics ====
 _registry["ui/metrics"] = (function()
 
 return function(p)
@@ -12816,9 +12747,8 @@ return function(p)
 				}
 				return p
 			end
-end)
+end)()
 
--- ==== ui/motion ====
 _registry["ui/motion"] = (function()
 
 return function(p)
@@ -12870,9 +12800,8 @@ return function(p)
 				end
 				return p
 			end
-end)
+end)()
 
--- ==== ui/mount ====
 _registry["ui/mount"] = (function()
 
 local J = nil
@@ -13037,9 +12966,8 @@ return function(p)
 				end
 				return o
 			end
-end)
+end)()
 
--- ==== ui/popup ====
 _registry["ui/popup"] = (function()
 
 return function(p)
@@ -13490,9 +13418,8 @@ return function(p)
 				end
 				return y
 			end
-end)
+end)()
 
--- ==== ui/raster ====
 _registry["ui/raster"] = (function()
 
 local J = gethui
@@ -13837,9 +13764,8 @@ return function(p)
 				end
 				return b
 			end
-end)
+end)()
 
--- ==== ui/shadow ====
 _registry["ui/shadow"] = (function()
 
 return function(p)
@@ -13907,9 +13833,8 @@ return function(p)
 				}
 				return p
 			end
-end)
+end)()
 
--- ==== ui/skin ====
 _registry["ui/skin"] = (function()
 
 return function(p)
@@ -14056,9 +13981,8 @@ return function(p)
 				end
 				return p
 			end
-end)
+end)()
 
--- ==== ui/theme ====
 _registry["ui/theme"] = (function()
 
 return function(p)
@@ -14126,9 +14050,8 @@ return function(p)
 				end
 				return p
 			end
-end)
+end)()
 
--- ==== ui/tooltip ====
 _registry["ui/tooltip"] = (function()
 
 return function(p)
@@ -14389,9 +14312,8 @@ return function(p)
 				end
 				return P
 			end
-end)
+end)()
 
--- ==== ui/warning ====
 _registry["ui/warning"] = (function()
 
 return function(p)
@@ -14648,9 +14570,8 @@ return function(p)
 				end
 				return p
 			end
-end)
+end)()
 
--- ==== ui/zindex ====
 _registry["ui/zindex"] = (function()
 
 return function(p)
@@ -14669,23 +14590,19 @@ return function(p)
 					TOP = 100,
 				}
 			end
-end)
+end)()
 
-
--- ---------- 对外接口 ----------
 local API = {
 	require = requireModule,
 	registry = _registry,
 	config = config,
 }
 
--- 创建一个窗口库实例：local win = UI.New({ title = "Atomic.lol" })
 API.New = function(opts)
 	if type(opts) == "table" and opts.title then
 		config.NAME = tostring(opts.title)
 	end
-	local Library = requireModule("ui/library")
-	local lib = Library(requireModule)
+	local lib = requireModule("ui/library")
 	pcall(function() lib.Init() end)
 	pcall(function()
 		if lib.tabs and lib.tabs[1] then
